@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useInView, useMotionValue, useTransform, animate } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { useInView, animate } from "framer-motion";
 
 interface AnimatedCounterProps {
   value: number;
@@ -16,33 +16,25 @@ export function AnimatedCounter({
   delay = 0,
   suffix = "",
 }: AnimatedCounterProps) {
+  const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (latest) => Math.round(latest));
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-30px" });
 
   useEffect(() => {
     if (isInView) {
-      const controls = animate(count, value, {
+      const controls = animate(0, value, {
         duration,
         delay,
         ease: "easeOut",
+        onUpdate: (latest) => setCount(Math.round(latest)),
       });
       return () => controls.stop();
     }
-  }, [isInView, count, value, duration, delay]);
-
-  useEffect(() => {
-    return rounded.on("change", (latest) => {
-      if (ref.current) {
-        ref.current.textContent = latest.toLocaleString() + suffix;
-      }
-    });
-  }, [rounded, suffix]);
+  }, [isInView, value, duration, delay]);
 
   return (
     <span ref={ref} className="font-mono font-bold">
-      0{suffix}
+      {count.toLocaleString()}{suffix}
     </span>
   );
 }

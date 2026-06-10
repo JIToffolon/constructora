@@ -71,7 +71,7 @@ export function BeforeAfterSlider({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[400px] md:h-[500px] overflow-hidden select-none border-2 border-zinc-800"
+      className="relative w-full h-[280px] sm:h-[400px] md:h-[500px] overflow-hidden select-none border-2 border-zinc-800"
     >
       {/* After Image (Background) */}
       <div className="absolute inset-0 w-full h-full bg-zinc-900">

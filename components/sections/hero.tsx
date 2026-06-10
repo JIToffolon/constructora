@@ -39,7 +39,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center overflow-hidden bg-background bg-grid-pattern py-16 md:py-24">
+    <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center overflow-hidden bg-background bg-grid-pattern py-10 sm:py-16 md:py-24">
       {/* Noise Texture layer */}
       <div className="absolute inset-0 bg-noise pointer-events-none z-10" />
 
@@ -60,7 +60,7 @@ export function Hero() {
             {/* Tagline */}
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center gap-2 border border-zinc-800 bg-zinc-900/60 px-3 py-1 w-fit mb-6"
+              className="inline-flex items-center gap-2 border border-zinc-800 bg-zinc-900/60 px-3 py-1 w-fit mb-4 sm:mb-6"
             >
               <HardHat className="w-4 h-4 text-primary" />
               <span className="font-mono text-[10px] md:text-xs font-bold tracking-widest text-zinc-400">
@@ -71,7 +71,7 @@ export function Hero() {
             {/* Giant Title */}
             <motion.h1
               variants={itemVariants}
-              className="text-5xl md:text-7xl xl:text-8xl font-black text-white tracking-tighter leading-none mb-6 font-sans flex flex-col"
+              className="text-[11vw] sm:text-6xl md:text-7xl xl:text-8xl font-black text-white tracking-tighter leading-none mb-4 sm:mb-6 font-sans flex flex-col"
             >
               {titleWords.map((word, i) => (
                 <span key={i} className={i === 2 ? "text-primary text-stroke-none" : ""}>
@@ -83,7 +83,7 @@ export function Hero() {
             {/* Subheading / Tech Details */}
             <motion.p
               variants={itemVariants}
-              className="text-zinc-400 text-sm md:text-base max-w-prose mb-10 leading-relaxed font-sans"
+              className="text-zinc-400 text-sm md:text-base max-w-prose mb-6 sm:mb-10 leading-relaxed font-sans"
             >
               Diseñamos, dirigimos y ejecutamos obras de ingeniería civil, arquitectura vanguardista y remodelaciones corporativas de alta precisión. Construimos estructuras sólidas y duraderas bajo normas internacionales de máxima seguridad.
             </motion.p>
@@ -115,7 +115,7 @@ export function Hero() {
             {/* Micro Details (Blueprint style) */}
             <motion.div
               variants={itemVariants}
-              className="mt-12 flex items-center gap-8 border-t border-zinc-800/80 pt-6 font-mono text-[10px] text-zinc-500"
+              className="mt-6 sm:mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-zinc-800/80 pt-4 sm:pt-6 font-mono text-[10px] text-zinc-550"
             >
               <div className="flex items-center gap-2">
                 <Compass className="w-3.5 h-3.5 text-primary" />
@@ -159,7 +159,7 @@ export function Hero() {
               </div>
 
               {/* Overlay Tech Tag */}
-              <div className="absolute -left-4 bottom-8 bg-zinc-950/95 border-2 border-primary p-4 font-mono text-[10px] text-zinc-400 max-w-[260px] shadow-[4px_4px_0px_0px_rgba(245,158,11,1)]">
+              <div className="absolute left-4 sm:-left-4 bottom-4 sm:bottom-8 bg-zinc-950/95 border-2 border-primary p-4 font-mono text-[10px] text-zinc-400 max-w-[calc(100%-32px)] sm:max-w-[260px] shadow-[4px_4px_0px_0px_rgba(245,158,11,1)]">
                 <div className="flex justify-between border-b border-zinc-800 pb-1.5 mb-1.5 font-bold text-white">
                   <span>REF. PROYECTO</span>
                   <span className="text-primary">KR-902-SKYSCRAPER</span>

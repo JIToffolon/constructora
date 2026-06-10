@@ -28,7 +28,7 @@ export function Navbar() {
         </Link>
 
         {/* Navigation - Desktop */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           {[
             { name: "SERVICIOS", href: "#servicios" },
             { name: "PORTAFOLIO", href: "#portafolio" },
@@ -47,7 +47,7 @@ export function Navbar() {
         </nav>
 
         {/* Tech indicator and CTA - Desktop */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           <div className="flex items-center gap-2 border border-zinc-850 px-3 py-1.5 font-mono text-[10px] text-zinc-400">
             <span className="w-2.5 h-2.5 bg-amber-500 animate-pulse" />
             <span className="tracking-wider">PROYECTOS ACTIVOS: {activeProjects}</span>
@@ -62,7 +62,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-4 lg:hidden">
           <div className="flex items-center gap-1.5 border border-zinc-800 px-2.5 py-1 font-mono text-[9px] text-zinc-400">
             <span className="w-2 h-2 bg-amber-500 animate-pulse" />
             <span>ACTIVOS: {activeProjects}</span>
@@ -79,7 +79,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden w-full border-t border-zinc-800 bg-background px-4 py-6 flex flex-col gap-6">
+        <div className="lg:hidden w-full border-t border-zinc-800 bg-background px-4 py-6 flex flex-col gap-6">
           <nav className="flex flex-col gap-4">
             {[
               { name: "SERVICIOS", href: "#servicios" },
